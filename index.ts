@@ -127,3 +127,71 @@ console.log(myAccount2.Withdraw(200));
 console.log("Public Balance:", myAccount.Balance);
 //console.log("Private Balance:", myAccount2.Balance); Cant be accessible since it is private
 console.log(myAccount2.DisplayBalance());
+
+
+
+//Exercise 5:
+
+
+class User{
+    private _age: number;
+    public age: number;
+
+    constructor(age: number, _age:number){
+        this.age = age;
+        this._age = _age;
+    }
+
+    CheckAge(): string{
+        if(this.age < 0 || this.age > 120){
+            return "Invalid age";
+        }
+        return `Age is valid: ${this.age}`;
+    }
+}
+
+const newuser = new User(25, 30);
+console.log(newuser.CheckAge());
+
+
+//Exercise 6: Getters and Setters (Encapsulation)
+
+
+class Book {
+    private title: string;
+    private author: string;
+    private price: number;
+
+    constructor(title: string, author: string, price: number){
+        this.title = title;
+        this.author = author;
+        this.price = price;
+    }
+
+    get getTitle(): string{
+        return this.title;
+    }
+
+    get getAuthor(): string{
+        return this.author;
+    }
+
+    get getPrice(): number{
+        return this.price;
+    }
+
+    set setPrice(newPrice:number){
+        if(newPrice < 0) {
+            throw new Error("Price cannot be negative");
+        }
+        this.price = newPrice;
+    }
+}
+
+const book = new Book("OOP Basics", "John Doe", 29.99);
+
+book.setPrice = 35;
+console.log(`Updated Price: ${book.getPrice}`);
+//book.setPrice = -10;
+//console.log(`Updated Price: ${book.getPrice}`);
+
